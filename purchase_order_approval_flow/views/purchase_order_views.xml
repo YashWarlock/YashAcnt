@@ -1,0 +1,31 @@
+<odoo>
+    <record id="purchase_order_form_approval_flow" model="ir.ui.view">
+        <field name="name">purchase.order.form.approval.flow</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_submit_for_approval"
+                        string="Submit for Approval"
+                        type="object"
+                        class="oe_highlight"
+                        invisible="approval_state not in ('draft', 'rejected')"/>
+                <button name="action_approve_stage"
+                        string="Approve"
+                        type="object"
+                        class="btn-primary"
+                        invisible="approval_state not in ('waiting_level1', 'waiting_finance', 'waiting_admin')"/>
+                <button name="action_open_reject_wizard"
+                        string="Reject"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="approval_state not in ('waiting_level1', 'waiting_finance', 'waiting_admin')"/>
+                <field name="approval_state" widget="statusbar" statusbar_visible="draft,waiting_level1,waiting_finance,waiting_admin,approved,rejected"/>
+            </xpath>
+            <xpath expr="//sheet//group" position="inside">
+                <field name="approval_type"/>
+                <field name="rejection_reason" readonly="1" invisible="not rejection_reason"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
